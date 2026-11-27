@@ -90,8 +90,14 @@ export function BottomSheetModal({ isVisible, onClose, onModalHide, children, st
 
   const panResponder = useRef(
     PanResponder.create({
+      onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: (_, gestureState) => {
-        return Math.abs(gestureState.dy) > 5;
+        // Dragging downwards
+        return gestureState.dy > 7 && Math.abs(gestureState.dy) > Math.abs(gestureState.dx);
+      },
+      onMoveShouldSetPanResponderCapture: (_, gestureState) => {
+        // Capture downwards drag immediately if it's a clear down swipe
+        return gestureState.dy > 12 && Math.abs(gestureState.dy) > Math.abs(gestureState.dx) * 1.5;
       },
       onPanResponderMove: (_, gestureState) => {
         if (gestureState.dy > 0) {
@@ -99,11 +105,14 @@ export function BottomSheetModal({ isVisible, onClose, onModalHide, children, st
         }
       },
       onPanResponderRelease: (_, gestureState) => {
-        if (gestureState.dy > 100 || gestureState.vy > 0.5) {
+        if (gestureState.dy > 120 || gestureState.vy > 0.6) {
           handleSwipeClose();
         } else {
-          Animated.spring(translateY, { toValue: 0, bounciness: 0, useNativeDriver: true }).start();
+          Animated.spring(translateY, { toValue: 0, bounciness: 0, speed: 18, useNativeDriver: true }).start();
         }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(translateY, { toValue: 0, bounciness: 0, speed: 18, useNativeDriver: true }).start();
       },
     })
   ).current;
@@ -167,8 +176,14 @@ export function LocalBottomSheetModal({ isVisible, onClose, onModalHide, childre
 
   const panResponder = useRef(
     PanResponder.create({
+      onStartShouldSetPanResponder: () => false,
       onMoveShouldSetPanResponder: (_, gestureState) => {
-        return Math.abs(gestureState.dy) > 5;
+        // Dragging downwards
+        return gestureState.dy > 7 && Math.abs(gestureState.dy) > Math.abs(gestureState.dx);
+      },
+      onMoveShouldSetPanResponderCapture: (_, gestureState) => {
+        // Capture downwards drag immediately if it's a clear down swipe
+        return gestureState.dy > 12 && Math.abs(gestureState.dy) > Math.abs(gestureState.dx) * 1.5;
       },
       onPanResponderMove: (_, gestureState) => {
         if (gestureState.dy > 0) {
@@ -176,11 +191,14 @@ export function LocalBottomSheetModal({ isVisible, onClose, onModalHide, childre
         }
       },
       onPanResponderRelease: (_, gestureState) => {
-        if (gestureState.dy > 100 || gestureState.vy > 0.5) {
+        if (gestureState.dy > 120 || gestureState.vy > 0.6) {
           handleSwipeClose();
         } else {
-          Animated.spring(translateY, { toValue: 0, bounciness: 0, useNativeDriver: true }).start();
+          Animated.spring(translateY, { toValue: 0, bounciness: 0, speed: 18, useNativeDriver: true }).start();
         }
+      },
+      onPanResponderTerminate: () => {
+        Animated.spring(translateY, { toValue: 0, bounciness: 0, speed: 18, useNativeDriver: true }).start();
       },
     })
   ).current;

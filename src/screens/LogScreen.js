@@ -744,16 +744,16 @@ export default function LogScreen({ route, navigation }) {
         onClose={() => setSelectedFood(null)}
       >
         <View style={[styles.bottomSheet, { backgroundColor: c.card, paddingBottom: insets.bottom }]}>
-          <View {...panResponder.panHandlers} style={{ paddingVertical: spacing.md, marginBottom: spacing.sm }}>
+          <View style={{ paddingVertical: spacing.md, marginBottom: spacing.xs, alignItems: 'center' }}>
             <View style={styles.sheetHandle} />
           </View>
           
-        <ScrollView 
-              contentContainerStyle={{ paddingBottom: spacing.xl }} 
-              showsVerticalScrollIndicator={false}
-              onScroll={(e) => { foodScrollY.current = e.nativeEvent.contentOffset.y; }}
-              scrollEventThrottle={16}
-            >
+          <ScrollView 
+            contentContainerStyle={{ paddingBottom: spacing.xl }} 
+            showsVerticalScrollIndicator={false}
+            keyboardShouldPersistTaps="handled"
+            bounces={false}
+          >
               <Text style={[styles.sheetTitle, { color: c.textPrimary }]}>{selectedFood?.name}</Text>
               
               <Text style={[styles.label, { color: c.textSecondary, marginBottom: spacing.sm }]}>Quantity</Text>
